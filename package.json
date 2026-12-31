@@ -1,0 +1,14 @@
+{
+  "name": "synovative-store-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Team Store Dashboard - product management UI on DummyJSON with role based access",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/styles.css --watch",
+    "serve": "python3 -m http.server 4173"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.14"
+  }
+}
