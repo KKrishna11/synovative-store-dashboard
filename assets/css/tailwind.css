@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS kept deliberately small and hand written: the loader, the modal
+   transition, the skeleton shimmer and the row highlight. Everything else is
+   Tailwind utilities in the markup. */
+@layer components {
+  .app-shell {
+    @apply min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2
+           disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-slate-900;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800;
+  }
+
+  .btn-ghost {
+    @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50
+           dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-700;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
+           placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200
+           dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-brand-900;
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+}
+
+/* Loader */
+.loader {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 3px solid rgba(47, 144, 251, 0.25);
+  border-top-color: #1872ef;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Skeleton shimmer for the table while a page loads */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(148, 163, 184, 0.25);
+  border-radius: 0.375rem;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Modal: fade and lift, respects reduced motion */
+.modal-backdrop {
+  transition: opacity 180ms ease-out;
+}
+
+.modal-panel {
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+
+.modal-enter {
+  opacity: 0;
+}
+
+.modal-enter .modal-panel {
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
+}
+
+/* Row highlight when a product was just created or updated */
+.row-flash {
+  animation: flash 1.6s ease-out;
+}
+
+@keyframes flash {
+  0% { background-color: rgba(47, 144, 251, 0.18); }
+  100% { background-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader { animation-duration: 2s; }
+  .skeleton::after { animation: none; }
+  .modal-backdrop, .modal-panel { transition: none; }
+  .row-flash { animation: none; }
+}
