@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Store Dashboard</title>
+  <meta name="description" content="Product management dashboard with role based access, built on the DummyJSON API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="app-shell">
+  <div id="shell" class="invisible flex min-h-screen flex-col">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+        <div class="flex items-center gap-3">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 text-sm font-bold text-white">TS</span>
+          <div class="leading-tight">
+            <p class="text-sm font-semibold">Team Store</p>
+            <p id="role-hint" class="hidden text-xs text-slate-500 dark:text-slate-400 sm:block"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <img id="avatar" class="hidden h-8 w-8 rounded-full border border-slate-200 dark:border-slate-700" alt="" />
+          <div class="hidden text-right leading-tight sm:block">
+            <p id="user-chip" class="text-sm font-medium"></p>
+            <span id="role-chip" class="text-xs"></span>
+          </div>
+          <button id="theme-toggle" type="button" class="btn-ghost !px-2 !py-1" aria-label="Toggle dark mode" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <button id="logout" type="button" class="btn-ghost !px-3 !py-1 text-sm">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-6">
+      <!-- Sidebar -->
+      <nav class="hidden w-52 shrink-0 md:block" aria-label="Main">
+        <ul class="space-y-1">
+          <li>
+            <button id="nav-products" type="button" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-200/60 dark:hover:bg-slate-800">
+              <span aria-hidden="true">▦</span> Products
+            </button>
+          </li>
+          <li>
+            <button id="nav-users" type="button" hidden class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-200/60 dark:hover:bg-slate-800">
+              <span aria-hidden="true">☰</span> Users
+            </button>
+          </li>
+        </ul>
+        <p class="mt-6 rounded-lg border border-slate-200 p-3 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          Writes are simulated by DummyJSON. The README explains why the same permission checks have to run on the server.
+        </p>
+      </nav>
+
+      <!-- Main content -->
+      <main id="view" class="min-w-0 flex-1"></main>
+    </div>
+
+    <!-- Mobile nav -->
+    <nav class="sticky bottom-0 z-30 flex border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 md:hidden" aria-label="Main">
+      <button id="nav-products-mobile" type="button" class="flex flex-1 flex-col items-center gap-1 py-2 text-xs font-medium text-brand-700 dark:text-brand-300" onclick="document.getElementById('nav-products').click()">
+        <span aria-hidden="true">▦</span> Products
+      </button>
+      <button id="nav-users-mobile" type="button" class="hidden flex-1 flex-col items-center gap-1 py-2 text-xs font-medium text-slate-600 dark:text-slate-300" onclick="document.getElementById('nav-users').click()">
+        <span aria-hidden="true">☰</span> Users
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
